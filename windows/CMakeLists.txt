@@ -29,6 +29,11 @@ target_include_directories(${PLUGIN_NAME} INTERFACE
   "${CMAKE_CURRENT_SOURCE_DIR}/include")
 target_link_libraries(${PLUGIN_NAME} PRIVATE flutter flutter_wrapper_plugin)
 
+# Link WindowsApp.lib so C++/WinRT runtime symbols (RoGetActivationFactory,
+# RoOriginateLanguageException, RoFailFastWithErrorContext, RoTransformError)
+# resolve when building with MSVC.
+target_link_libraries(${PLUGIN_NAME} PRIVATE WindowsApp.lib)
+
 if(MSVC)
     target_compile_options(${PLUGIN_NAME} PRIVATE "/await")
 endif()
